@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>День защиты детей - 1 июня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', cursive;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header with balloons */
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) { background: #ff6b6b; left: 10%; top: -80px; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #4ecdc4; left: 30%; top: -80px; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: #ffe66d; left: 50%; top: -80px; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: #95e1d3; left: 70%; top: -80px; animation-delay: 3s; }
+        .balloon:nth-child(5) { background: #f38181; left: 90%; top: -80px; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .date {
+            color: #fff;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Main card */
+        .main-card {
+            background: linear-gradient(135deg, #fff720 0%, #3cd500 100%);
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-card::before {
+            content: '🌈';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.2;
+            top: -50px;
+            right: -50px;
+            transform: rotate(15deg);
+        }
+
+        .main-card::after {
+            content: '🎨';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.2;
+            bottom: -50px;
+            left: -50px;
+            transform: rotate(-15deg);
+        }
+
+        .greeting {
+            font-size: 2.5em;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #fff;
+            line-height: 1.8;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Decorative elements */
+        .decorations {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .deco-item {
+            font-size: 60px;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        .deco-item:nth-child(2) { animation-delay: 0.5s; }
+        .deco-item:nth-child(3) { animation-delay: 1s; }
+        .deco-item:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Wishes section */
+        .wishes {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .wishes h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .wish-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .wish-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .wish-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .wish-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .wish-text {
+            font-size: 1.1em;
+            line-height: 1.4;
+        }
+
+        /* Interactive button */
+        .btn-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .magic-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .magic-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .magic-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #f00;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            font-size: 1.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hearts {
+            font-size: 40px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .greeting { font-size: 1.8em; }
+            .message { font-size: 1.1em; }
+            .main-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <h1>🎈 День защиты детей 🎈</h1>
+            <div class="date">1 июня 2026</div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="greeting">🌟 С ПРАЗДНИКОМ! 🌟</div>
+            <div class="decorations">
+                <div class="deco-item">🎨</div>
+                <div class="deco-item">🎪</div>
+                <div class="deco-item">🎯</div>
+                <div class="deco-item">🎮</div>
+            </div>
+            <div class="message">
+                Дорогие дети! Пусть ваше детство будет сказочным, беззаботным и невероятно добрым! 
+                Желаем вам солнечных улыбок, искристого смеха, ярких открытий каждый день! 
+                Пусть рядом всегда будут искренние и заботливые люди! 💖
+            </div>
+        </div>
+
+        <!-- Wishes Section -->
+        <div class="wishes">
+            <h2>🌈 Наши пожелания 🌈</h2>
+            <div class="wish-list">
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon">🎁</div>
+                    <div class="wish-text">Исполнения самых заветных желаний!</div>
+                </div>
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon">📚</div>
+                    <div class="wish-text">Новых знаний и интересных открытий!</div>
+                </div>
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon">👫</div>
+                    <div class="wish-text">Верных друзей и весёлых игр!</div>
+                </div>
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon">🌟</div>
+                    <div class="wish-text">Ярких звёзд и больших достижений!</div>
+                </div>
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon"></div>
+                    <div class="wish-text">Творчества и вдохновения!</div>
+                </div>
+                <div class="wish-item" onclick="showWish(this)">
+                    <div class="wish-icon">❤️</div>
+                    <div class="wish-text">Любви, тепла и заботы!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Button -->
+        <div class="btn-container">
+            <button class="magic-btn" onclick="createConfetti()">
+                🎉 Нажми для праздника! 🎉
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="hearts">💗💜💛💚💙</div>
+            <p>С Международным днём защиты детей!</p>
+            <p>Пусть каждый ребёнок будет счастлив! 🌍</p>
+        </div>
+    </div>
+
+    <script>
+        // Confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181', '#667eea', '#764ba2'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+            
+            // Show alert
+            setTimeout(() => {
+                alert('🎈 С Днём защиты детей! 🎈\n\nПусть каждый день приносит радость и счастье!');
+            }, 500);
+        }
+
+        // Click wish interaction
+        function showWish(element) {
+            element.style.transform = 'scale(1.1) rotate(5deg)';
+            setTimeout(() => {
+                element.style.transform = '';
+            }, 300);
+            
+            const icons = ['🌟', '💫', '✨', '🎊', ''];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = (element.offsetLeft + Math.random() * element.offsetWidth) + 'px';
+                    confetti.style.top = element.offsetTop + 'px';
+                    confetti.style.background = ['#ff6b6b', '#4ecdc4', '#ffe66d'][Math.floor(Math.random() * 3)];
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Auto-create confetti on load
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 1000);
+        });
+
+        // Floating animation for main card
+        setInterval(() => {
+            const mainCard = document.querySelector('.main-card');
+            mainCard.style.transform = 'translateY(' + Math.sin(Date.now() / 1000) * 5 + 'px)';
+        }, 50);
+    </script>
+</body>
+</html>
